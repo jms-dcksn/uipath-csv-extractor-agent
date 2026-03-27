@@ -1,0 +1,11 @@
+[project]
+name = "sheet-extract-agent"
+version = "0.3.0"
+description = "Add your description here"
+authors = [{name = "James Dickson"}]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "uipath>=2.10.19",
+    "uipath-langchain[vertex]>=0.8.27",
+]

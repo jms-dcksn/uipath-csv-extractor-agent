@@ -1,0 +1,146 @@
+{
+    "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+    "$id": "entry-points.json",
+    "entryPoints": [
+        {
+            "filePath": "agent",
+            "uniqueId": "3f4f9ea5-e3be-4aee-a8a6-f1e6cc5adb63",
+            "type": "agent",
+            "input": {
+                "type": "object",
+                "properties": {
+                    "csv_file": {
+                        "$ref": "#/definitions/job-attachment"
+                    }
+                },
+                "required": [
+                    "csv_file"
+                ],
+                "definitions": {
+                    "job-attachment": {
+                        "type": "object",
+                        "required": [
+                            "ID"
+                        ],
+                        "x-uipath-resource-kind": "JobAttachment",
+                        "properties": {
+                            "ID": {
+                                "type": "string"
+                            },
+                            "FullName": {
+                                "type": "string"
+                            },
+                            "MimeType": {
+                                "type": "string"
+                            },
+                            "Metadata": {
+                                "type": "object",
+                                "additionalProperties": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "output": {
+                "type": "object",
+                "properties": {
+                    "source_file_name": {
+                        "title": "Source File Name",
+                        "type": "string"
+                    },
+                    "row_count": {
+                        "title": "Row Count",
+                        "type": "integer"
+                    },
+                    "columns": {
+                        "items": {
+                            "properties": {
+                                "key": {
+                                    "description": "Normalized JSON key used in each output record.",
+                                    "title": "Key",
+                                    "type": "string"
+                                },
+                                "source_header": {
+                                    "type": "string"
+                                },
+                                "inferred_type": {
+                                    "type": "string"
+                                },
+                                "description": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "key"
+                            ],
+                            "title": "OutputColumn",
+                            "type": "object"
+                        },
+                        "title": "Columns",
+                        "type": "array"
+                    },
+                    "records": {
+                        "items": {
+                            "additionalProperties": {
+                                "type": "string"
+                            },
+                            "type": "object"
+                        },
+                        "title": "Records",
+                        "type": "array"
+                    },
+                    "notes": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "title": "Notes",
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "source_file_name",
+                    "row_count"
+                ]
+            },
+            "graph": {
+                "nodes": [
+                    {
+                        "id": "__start__",
+                        "name": "__start__",
+                        "type": "__start__",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "extract_csv",
+                        "name": "extract_csv",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "__end__",
+                        "name": "__end__",
+                        "type": "__end__",
+                        "subgraph": null,
+                        "metadata": {}
+                    }
+                ],
+                "edges": [
+                    {
+                        "source": "__start__",
+                        "target": "extract_csv",
+                        "label": null
+                    },
+                    {
+                        "source": "extract_csv",
+                        "target": "__end__",
+                        "label": null
+                    }
+                ]
+            }
+        }
+    ]
+}
